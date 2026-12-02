@@ -1,38 +1,16 @@
 import { useState } from 'react'
 import emailjs from '@emailjs/browser'
+import IconoWhatsApp from './IconoWhatsApp'
+import { waLink, WHATSAPP_VISIBLE } from '../data/contacto'
 
 const EMAILJS_SERVICE_ID  = 'service_tc0o6y9'
 const EMAILJS_TEMPLATE_ID = 'template_1z96x6q'
 const EMAILJS_PUBLIC_KEY  = '3QfnfnSlaRBJGYFvW'
 
-const contactChannels = [
-  {
-    icon: '💬',
-    label: 'WhatsApp',
-    value: 'Consultar por WhatsApp',
-    href: 'https://wa.me/5493436230863',
-    color: '#25D366',
-    desc: 'Ideal para una primera consulta rápida',
-  },
-  {
-    icon: '✉️',
-    label: 'Email',
-    //value: 'contacto@bushidoit.com.ar',
-    //href: 'mailto:contacto@bushidoit.com.ar',
-    value: 'contactobushidoit@gmail.com',
-    href: 'mailto:contactobushidoit@gmail.com',
-    color: '#6366F1',
-    desc: 'Para consultas formales y presupuestos',
-  },
-  {
-    icon: '📸',
-    label: 'Instagram',
-    value: '@bushido.it.er',
-    href: 'https://www.instagram.com/bushido.it.er/',
-    color: '#E1306C',
-    desc: 'Próximamente: proyectos, avances y novedades',
-  },
-]
+const mensajeWhatsApp = 'Hola, quería hacerles una consulta.'
+
+const estiloCampo =
+  'w-full rounded-md border border-crema-borde bg-crema-claro px-4 py-3 text-base text-navy placeholder:text-navy-suave/60 focus:border-navy focus:outline-none focus:ring-1 focus:ring-navy'
 
 export default function Contacto() {
   const [form, setForm] = useState({ nombre: '', email: '', telefono: '', mensaje: '' })
@@ -69,160 +47,133 @@ export default function Contacto() {
   }
 
   return (
-    <section id="contacto" className="relative py-24 lg:py-32 overflow-hidden">
-      <div className="absolute inset-0 pointer-events-none">
-        <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-[#6366F1]/30 to-transparent" />
-        <div className="absolute top-1/3 right-0 w-80 h-80 rounded-full bg-[#6366F1]/8 blur-3xl" />
-      </div>
+    <section id="contacto" className="border-t border-crema-borde">
+      <div className="mx-auto max-w-6xl px-5 py-16 md:px-8 md:py-24">
+        <p className="flex items-center gap-3 text-sm text-navy-suave">
+          <span aria-hidden="true" className="h-px w-8 bg-rojo" />
+          Contacto
+        </p>
+        <h2 className="mt-4 font-serif text-4xl leading-tight text-navy md:text-5xl">
+          Si llegaste hasta acá, escribinos.
+        </h2>
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center max-w-xl mx-auto mb-16">
-          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-medium bg-[#6366F1]/15 text-[#818CF8] border border-[#6366F1]/30 mb-5">
-            ✦ Hablemos
-          </div>
-
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight mb-4">
-            Contanos tu{' '}
-            <span className="bg-gradient-to-r from-[#6366F1] to-[#38BDF8] bg-clip-text text-transparent">
-              proyecto
-            </span>
-          </h2>
-
-          <p className="text-[#94A3B8]">
-            Escribinos qué necesitás mejorar. Te ayudamos a pensar una solución simple y posible.
+        {/* WhatsApp primero y bien grande */}
+        <div className="mt-10 rounded-lg bg-navy p-7 text-crema md:mt-14 md:p-12">
+          <p className="flex items-center gap-3 text-sm text-crema/70">
+            <span aria-hidden="true" className="h-0.5 w-8 bg-rojo" />
+            La forma más rápida es WhatsApp
           </p>
+          <p className="mt-4 font-serif text-5xl leading-none md:text-7xl">{WHATSAPP_VISIBLE}</p>
+          <p className="mt-5 max-w-xl text-lg leading-relaxed text-crema/80">
+            Contanos qué necesitás y te respondemos por ahí.
+          </p>
+          <a
+            href={waLink(mensajeWhatsApp)}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-8 inline-flex w-full items-center justify-center gap-2.5 rounded-md bg-crema px-7 py-4 text-base font-medium text-navy transition-colors hover:bg-white sm:w-auto"
+          >
+            <IconoWhatsApp className="h-5 w-5" />
+            Escribinos por WhatsApp
+          </a>
         </div>
-        
-        <div className="grid lg:grid-cols-5 gap-8 lg:gap-12 items-start">
-          <div className="lg:col-span-3">
-            <form
-              onSubmit={handleSubmit}
-              className="bg-[#1E293B]/60 border border-white/8 rounded-2xl p-6 lg:p-8"
-            >
-              {status === 'sent' && (
-                <div className="mb-6 p-4 rounded-xl bg-green-500/10 border border-green-500/30 flex items-center gap-3">
-                  <span className="text-green-400 text-lg">✓</span>
-                  <div>
-                    <div className="text-sm font-medium text-green-400">Consulta enviada</div>
-                    <div className="text-xs text-green-400/70">Te respondemos a la brevedad.</div>
-                  </div>
-                </div>
-              )}
-              {status === 'error' && (
-                <div className="mb-6 p-4 rounded-xl bg-red-500/10 border border-red-500/30 flex items-center gap-3">
-                  <span className="text-red-400 text-lg">✕</span>
-                  <div>
-                    <div className="text-sm font-medium text-red-400">Error al enviar</div>
-                    <div className="text-xs text-red-400/70">Intentá de nuevo o escribinos por WhatsApp.</div>
-                  </div>
-                </div>
-              )}
 
-              <div className="space-y-4">
-                <div className="grid sm:grid-cols-2 gap-4">
-                  <div>
-                    <label className="block text-xs font-medium text-[#94A3B8] mb-2">Nombre *</label>
-                    <input
-                      type="text"
-                      name="nombre"
-                      value={form.nombre}
-                      onChange={handleChange}
-                      placeholder="Tu nombre"
-                      required
-                      className="w-full px-4 py-3 rounded-xl bg-[#0F172A]/80 border border-white/10 text-[#F8FAFC] text-sm placeholder:text-[#475569] focus:outline-none focus:border-[#6366F1]/60 focus:ring-1 focus:ring-[#6366F1]/30 transition-all"
-                    />
-                  </div>
+        {/* Formulario, como segunda opción, centrado */}
+        <div className="mx-auto mt-16 max-w-[640px] md:mt-20">
+          <h3 className="font-serif text-3xl leading-tight text-navy">¿Preferís dejarnos un mensaje?</h3>
+          <p className="mt-2 leading-relaxed text-navy-suave">
+            Completá esto y te respondemos por mail o por teléfono.
+          </p>
 
-                  <div>
-                    <label className="block text-xs font-medium text-[#94A3B8] mb-2">Teléfono</label>
-                    <input
-                      type="tel"
-                      name="telefono"
-                      value={form.telefono}
-                      onChange={handleChange}
-                      placeholder="+54 9 ..."
-                      className="w-full px-4 py-3 rounded-xl bg-[#0F172A]/80 border border-white/10 text-[#F8FAFC] text-sm placeholder:text-[#475569] focus:outline-none focus:border-[#6366F1]/60 focus:ring-1 focus:ring-[#6366F1]/30 transition-all"
-                    />
-                  </div>
-                </div>
-
-                <div>
-                  <label className="block text-xs font-medium text-[#94A3B8] mb-2">Email *</label>
-                  <input
-                    type="email"
-                    name="email"
-                    value={form.email}
-                    onChange={handleChange}
-                    placeholder="tu@email.com"
-                    required
-                    className="w-full px-4 py-3 rounded-xl bg-[#0F172A]/80 border border-white/10 text-[#F8FAFC] text-sm placeholder:text-[#475569] focus:outline-none focus:border-[#6366F1]/60 focus:ring-1 focus:ring-[#6366F1]/30 transition-all"
-                  />
-                </div>
-
-                <div>
-                  <label className="block text-xs font-medium text-[#94A3B8] mb-2">Mensaje *</label>
-                  <textarea
-                    name="mensaje"
-                    value={form.mensaje}
-                    onChange={handleChange}
-                    placeholder="Contanos brevemente qué necesitás ordenar, automatizar o mejorar..."
-                    rows={5}
-                    required
-                    className="w-full px-4 py-3 rounded-xl bg-[#0F172A]/80 border border-white/10 text-[#F8FAFC] text-sm placeholder:text-[#475569] focus:outline-none focus:border-[#6366F1]/60 focus:ring-1 focus:ring-[#6366F1]/30 transition-all resize-none"
-                  />
-                </div>
-
-                <button
-                  type="submit"
-                  disabled={status === 'sending'}
-                  className="w-full py-3.5 rounded-xl font-medium bg-gradient-to-r from-[#6366F1] to-[#4F52C9] hover:from-[#4F52C9] hover:to-[#6366F1] text-white transition-all duration-300 shadow-lg shadow-indigo-500/25 hover:shadow-indigo-500/40 hover:-translate-y-0.5 flex items-center justify-center gap-2 disabled:opacity-60 disabled:cursor-not-allowed disabled:hover:translate-y-0"
-                >
-                  <span>{status === 'sending' ? 'Enviando...' : 'Solicitar asesoramiento'}</span>
-                  {status !== 'sending' && <span>→</span>}
-                </button>
-
-                <p className="text-xs text-[#475569] text-center">
-                  Tu información es confidencial y solo será usada para responder tu consulta.
-                </p>
+          <form onSubmit={handleSubmit} className="mt-8 space-y-5">
+            <div className="grid gap-5 sm:grid-cols-2">
+              <div>
+                <label htmlFor="contacto-nombre" className="mb-2 block text-sm text-navy">
+                  Nombre *
+                </label>
+                <input
+                  id="contacto-nombre"
+                  type="text"
+                  name="nombre"
+                  value={form.nombre}
+                  onChange={handleChange}
+                  autoComplete="name"
+                  required
+                  className={estiloCampo}
+                />
               </div>
-            </form>
-          </div>
-
-          <div className="lg:col-span-2 space-y-4">
-            <div className="mb-6">
-              <h3 className="text-lg font-semibold text-[#F8FAFC] mb-1">Contacto directo</h3>
-              <p className="text-sm text-[#64748B]">
-                También podés escribirnos por estos medios cuando estén activos.
-              </p>
+              <div>
+                <label htmlFor="contacto-telefono" className="mb-2 block text-sm text-navy">
+                  Teléfono
+                </label>
+                <input
+                  id="contacto-telefono"
+                  type="tel"
+                  name="telefono"
+                  value={form.telefono}
+                  onChange={handleChange}
+                  placeholder="343 ..."
+                  autoComplete="tel"
+                  className={estiloCampo}
+                />
+              </div>
             </div>
 
-            {contactChannels.map((ch) => (
-              <a
-                key={ch.label}
-                href={ch.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group flex items-start gap-4 p-4 rounded-xl bg-[#1E293B]/40 border border-white/8 hover:border-white/20 hover:bg-[#1E293B]/80 transition-all duration-200"
-              >
-                <div
-                  className="w-11 h-11 rounded-xl flex items-center justify-center text-xl flex-shrink-0"
-                  style={{ backgroundColor: ch.color + '18', border: `1px solid ${ch.color}30` }}
-                >
-                  {ch.icon}
-                </div>
+            <div>
+              <label htmlFor="contacto-email" className="mb-2 block text-sm text-navy">
+                Mail *
+              </label>
+              <input
+                id="contacto-email"
+                type="email"
+                name="email"
+                value={form.email}
+                onChange={handleChange}
+                autoComplete="email"
+                required
+                className={estiloCampo}
+              />
+            </div>
 
-                <div className="flex-1 min-w-0">
-                  <div className="text-xs font-medium text-[#64748B] mb-0.5">{ch.label}</div>
-                  <div className="text-sm font-semibold truncate group-hover:underline" style={{ color: ch.color }}>
-                    {ch.value}
-                  </div>
-                  <div className="text-xs text-[#475569] mt-0.5">{ch.desc}</div>
-                </div>
+            <div>
+              <label htmlFor="contacto-mensaje" className="mb-2 block text-sm text-navy">
+                Mensaje *
+              </label>
+              <textarea
+                id="contacto-mensaje"
+                name="mensaje"
+                value={form.mensaje}
+                onChange={handleChange}
+                placeholder="Contanos qué necesitás"
+                rows={5}
+                required
+                className={`${estiloCampo} resize-none`}
+              />
+            </div>
 
-                <span className="text-[#475569] group-hover:text-white transition-colors self-center">↗</span>
-              </a>
-            ))}
-          </div>
+            <div role="status" aria-live="polite">
+              {status === 'sent' && (
+                <p className="border-l-2 border-navy pl-4 text-navy">
+                  Listo, nos llegó tu mensaje. Te respondemos apenas lo leamos.
+                </p>
+              )}
+              {status === 'error' && (
+                <p className="border-l-2 border-rojo pl-4 text-rojo">
+                  No se pudo enviar. Probá de nuevo o escribinos por WhatsApp.
+                </p>
+              )}
+            </div>
+
+            <button
+              type="submit"
+              disabled={status === 'sending'}
+              className="w-full rounded-md bg-navy px-7 py-3.5 text-base font-medium text-crema transition-colors hover:bg-navy-claro disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
+            >
+              {status === 'sending' ? 'Enviando...' : 'Enviar mensaje'}
+            </button>
+
+            <p className="text-sm text-navy-suave">Usamos tus datos solo para responderte.</p>
+          </form>
         </div>
       </div>
     </section>

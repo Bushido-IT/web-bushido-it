@@ -8,36 +8,24 @@
   }
 
   body {
-    font-family: 'Inter', system-ui, -apple-system, sans-serif;
-    background-color: #0F172A;
-    color: #F8FAFC;
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
+    @apply bg-crema text-navy font-sans antialiased;
   }
 
-  * {
-    box-sizing: border-box;
+  /* Que el header fijo no tape el título al saltar a una sección */
+  section[id] {
+    scroll-margin-top: 4rem;
+  }
+
+  /* Contorno de foco: fino y solo cuando se navega con teclado */
+  :focus-visible {
+    @apply outline outline-2 outline-offset-2 outline-rojo;
+  }
+
+  :focus:not(:focus-visible) {
+    outline: none;
   }
 
   ::selection {
-    background-color: #6366F1;
-    color: #F8FAFC;
-  }
-
-  ::-webkit-scrollbar {
-    width: 6px;
-  }
-
-  ::-webkit-scrollbar-track {
-    background: #0F172A;
-  }
-
-  ::-webkit-scrollbar-thumb {
-    background: #1E293B;
-    border-radius: 3px;
-  }
-
-  ::-webkit-scrollbar-thumb:hover {
-    background: #6366F1;
+    @apply bg-rojo text-white;
   }
 }

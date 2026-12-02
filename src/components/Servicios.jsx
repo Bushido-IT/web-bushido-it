@@ -1,125 +1,89 @@
-const services = [
-  {
-    icon: '📅',
-    title: 'Agenda Digital',
-    description:
-      'Sistema de turnos para profesionales, consultorios, centros de atención y negocios que trabajan con reservas.',
-    tags: ['Reservas', 'Calendario', 'Notificaciones'],
-    accent: '#6366F1',
-  },
-  {
-    icon: '📦',
-    title: 'Control de Stock',
-    description:
-      'Gestión de inventario, productos, categorías, movimientos y reportes para comercios.',
-    tags: ['Inventario', 'Reportes', 'Alertas'],
-    accent: '#38BDF8',
-  },
-  {
-    icon: '⚙️',
-    title: 'Automatización de Procesos',
-    description:
-      'Digitalización de tareas repetitivas, planillas, cargas administrativas y flujos internos.',
-    tags: ['Flujos', 'Digitalización', 'Eficiencia'],
-    accent: '#818CF8',
-  },
-  {
-    icon: '💡',
-    title: 'Desarrollo a Medida',
-    description:
-      'Soluciones diseñadas según las necesidades reales de cada cliente, desde la idea hasta la implementación.',
-    tags: ['Personalizado', 'Escalable', 'Full stack'],
-    accent: '#34D399',
-  },
-]
+import IconoWhatsApp from './IconoWhatsApp'
+import { servicios } from '../data/servicios'
+import { waLink } from '../data/contacto'
 
-export default function Servicios() {
-  const scrollTo = (href) => {
-    const el = document.querySelector(href)
-    if (el) el.scrollIntoView({ behavior: 'smooth' })
+function Precio({ servicio }) {
+  const { precio, sinPrecio, extras } = servicio
+
+  if (!precio) {
+    return <p className="text-base font-medium text-navy">{sinPrecio}</p>
   }
 
   return (
-    <section id="servicios" className="relative py-24 lg:py-32 overflow-hidden">
-      {/* Background */}
-      <div className="absolute inset-0 pointer-events-none">
-        <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-[#6366F1]/30 to-transparent" />
-        <div className="absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-[#38BDF8]/20 to-transparent" />
+    <div>
+      <p className="text-xs uppercase tracking-wider text-navy-suave">{precio.etiqueta}</p>
+      <p className="mt-1 flex items-baseline gap-2">
+        <span className="font-serif text-4xl text-rojo">{precio.monto}</span>
+        <span className="text-sm text-navy-suave">{precio.unidad}</span>
+      </p>
+      {extras && (
+        <ul className="mt-2 space-y-1 text-sm text-navy-suave">
+          {extras.map((extra) => (
+            <li key={extra}>{extra}</li>
+          ))}
+        </ul>
+      )}
+    </div>
+  )
+}
+
+function TarjetaServicio({ servicio }) {
+  return (
+    <article className="flex flex-col rounded-lg border border-crema-borde bg-crema-claro p-6 md:p-8">
+      <span aria-hidden="true" className="h-px w-8 bg-rojo" />
+      <h3 className="mt-4 font-serif text-3xl leading-tight text-navy">{servicio.titulo}</h3>
+      <p className="mt-3 leading-relaxed text-navy-suave">{servicio.descripcion}</p>
+
+      <div className="mt-6 border-t border-crema-borde pt-5">
+        <Precio servicio={servicio} />
       </div>
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      {servicio.link && (
+        <a
+          href={servicio.link.url}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="mt-4 inline-block text-sm font-medium text-navy underline decoration-rojo underline-offset-4 hover:decoration-2"
+        >
+          {servicio.link.texto} ↗
+        </a>
+      )}
 
-        {/* Section header */}
-        <div className="text-center max-w-2xl mx-auto mb-16">
-          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-medium bg-[#6366F1]/15 text-[#818CF8] border border-[#6366F1]/30 mb-5">
-            ✦ Lo que hacemos
-          </div>
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight mb-4">
-            Nuestros{' '}
-            <span className="bg-gradient-to-r from-[#6366F1] to-[#38BDF8] bg-clip-text text-transparent">
-              servicios
-            </span>
-          </h2>
-          <p className="text-[#94A3B8] text-lg leading-relaxed">
-            Herramientas concretas para ordenar tu operación, automatizar lo repetitivo y tomar decisiones con información real.
-          </p>
-        </div>
+      {servicio.nota && <p className="mt-4 text-sm italic text-navy-suave">{servicio.nota}</p>}
 
-        {/* Cards grid */}
-        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
-          {services.map((service, i) => (
-            <div
-              key={service.title}
-              className="group relative flex flex-col bg-[#1E293B]/60 border border-white/8 rounded-2xl p-6 hover:border-white/20 hover:-translate-y-1 transition-all duration-300 cursor-default"
-              style={{ animationDelay: `${i * 100}ms` }}
-            >
-              {/* Top accent line */}
-              <div
-                className="absolute top-0 left-6 right-6 h-px rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-300"
-                style={{ background: `linear-gradient(90deg, transparent, ${service.accent}, transparent)` }}
-              />
+      {/* mt-auto empuja el botón al fondo para que quede alineado entre tarjetas */}
+      <div className="mt-auto pt-6">
+        <a
+          href={waLink(servicio.mensaje)}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="flex items-center justify-center gap-2 rounded-md border border-navy px-5 py-3 text-sm font-medium text-navy transition-colors hover:bg-navy hover:text-crema"
+        >
+          <IconoWhatsApp className="h-4 w-4" />
+          Consultar por WhatsApp
+        </a>
+      </div>
+    </article>
+  )
+}
 
-              {/* Icon */}
-              <div
-                className="w-12 h-12 rounded-xl flex items-center justify-center text-2xl mb-5 flex-shrink-0"
-                style={{ backgroundColor: service.accent + '18', border: `1px solid ${service.accent}30` }}
-              >
-                {service.icon}
-              </div>
+export default function Servicios() {
+  return (
+    <section id="servicios" className="border-t border-crema-borde">
+      <div className="mx-auto max-w-6xl px-5 py-16 md:px-8 md:py-24">
+        <p className="flex items-center gap-3 text-sm text-navy-suave">
+          <span aria-hidden="true" className="h-px w-8 bg-rojo" />
+          Servicios
+        </p>
+        <h2 className="mt-4 font-serif text-4xl leading-tight text-navy md:text-5xl">Qué hacemos</h2>
+        <p className="mt-4 max-w-2xl text-lg leading-relaxed text-navy-suave">
+          Esto es a lo que nos dedicamos. Si lo que necesitás no está acá, preguntanos igual.
+        </p>
 
-              {/* Content */}
-              <h3 className="text-base font-semibold text-[#F8FAFC] mb-3 leading-snug">
-                {service.title}
-              </h3>
-              <p className="text-sm text-[#94A3B8] leading-relaxed flex-1 mb-4">
-                {service.description}
-              </p>
-
-              {/* Tags */}
-              <div className="flex flex-wrap gap-1.5 mt-auto">
-                {service.tags.map((tag) => (
-                  <span
-                    key={tag}
-                    className="px-2 py-0.5 rounded-md text-xs font-medium"
-                    style={{ backgroundColor: service.accent + '15', color: service.accent }}
-                  >
-                    {tag}
-                  </span>
-                ))}
-              </div>
-            </div>
+        <div className="mt-10 grid gap-5 md:mt-14 md:grid-cols-2">
+          {servicios.map((servicio) => (
+            <TarjetaServicio key={servicio.id} servicio={servicio} />
           ))}
-        </div>
-
-        {/* Bottom CTA */}
-        <div className="text-center mt-12">
-          <p className="text-[#64748B] text-sm mb-4">¿No encontrás lo que necesitás?</p>
-          <button
-            onClick={() => scrollTo('#contacto')}
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-medium text-[#818CF8] border border-[#6366F1]/30 hover:border-[#6366F1]/60 hover:bg-[#6366F1]/10 transition-all duration-200"
-          >
-            Contanos tu proyecto →
-          </button>
         </div>
       </div>
     </section>

@@ -1,113 +1,101 @@
 import { useState, useEffect } from 'react'
+import IconoWhatsApp from './IconoWhatsApp'
+import { waLink } from '../data/contacto'
 
-const navLinks = [
-  { label: 'Inicio', href: '#inicio' },
+const links = [
   { label: 'Servicios', href: '#servicios' },
   { label: 'Nosotros', href: '#nosotros' },
   { label: 'Contacto', href: '#contacto' },
 ]
 
+const mensajeWhatsApp = 'Hola, vi la web de Bushido IT y quería hacerles una consulta.'
+
 export default function Header() {
-  const [menuOpen, setMenuOpen] = useState(false)
-  const [scrolled, setScrolled] = useState(false)
+  const [menuAbierto, setMenuAbierto] = useState(false)
+  const [scrolleado, setScrolleado] = useState(false)
 
   useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 20)
-    window.addEventListener('scroll', handleScroll)
-    return () => window.removeEventListener('scroll', handleScroll)
+    const alScrollear = () => setScrolleado(window.scrollY > 10)
+    window.addEventListener('scroll', alScrollear, { passive: true })
+    return () => window.removeEventListener('scroll', alScrollear)
   }, [])
 
-  const handleNav = (href) => {
-    setMenuOpen(false)
-    const el = document.querySelector(href)
-    if (el) el.scrollIntoView({ behavior: 'smooth' })
-  }
+  const cerrarMenu = () => setMenuAbierto(false)
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${scrolled
-          ? 'bg-[#0F172A]/95 backdrop-blur-md border-b border-[#1E293B] shadow-lg shadow-black/30'
-          : 'bg-transparent'
-        }`}
+      className={`fixed inset-x-0 top-0 z-50 bg-crema/95 backdrop-blur-sm border-b transition-colors duration-300 ${
+        scrolleado || menuAbierto ? 'border-crema-borde' : 'border-transparent'
+      }`}
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-16 lg:h-20">
+      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-5 md:h-[72px] md:px-8">
+        <a href="#inicio" onClick={cerrarMenu} className="shrink-0">
+          <img
+            src="/logo-header.png"
+            alt="Bushido IT, inicio"
+            width="500"
+            height="128"
+            className="h-9 w-auto md:h-10"
+          />
+        </a>
 
-          {/* Logo */}
-          <button
-            onClick={() => handleNav('#inicio')}
-            className="group flex items-center"
-          >
-            <div className="rounded-xl bg-white/95 px-1 py-0 shadow-lg shadow-black/20 ring-1 ring-white/20 transition-all duration-300 group-hover:scale-105 group-hover:bg-white">
-              <img
-                src="/logo-minimalista.png"
-                alt="Bushido IT"
-                className="h-12 sm:h-14 lg:h-16 w-auto object-contain"
-              />
-            </div>
-          </button>
-
-          {/* Desktop nav */}
-          <nav className="hidden md:flex items-center gap-1">
-            {navLinks.map((link) => (
-              <button
-                key={link.label}
-                onClick={() => handleNav(link.href)}
-                className="px-4 py-2 text-sm text-[#CBD5E1] hover:text-[#F8FAFC] hover:bg-white/5 rounded-lg transition-all duration-200"
-              >
-                {link.label}
-              </button>
+        <nav aria-label="Secciones" className="hidden md:block">
+          <ul className="flex items-center gap-7">
+            {links.map((link) => (
+              <li key={link.href}>
+                <a
+                  href={link.href}
+                  className="text-[15px] text-navy-suave transition-colors hover:text-navy"
+                >
+                  {link.label}
+                </a>
+              </li>
             ))}
-          </nav>
+          </ul>
+        </nav>
 
-          {/* CTA + hamburger */}
-          <div className="flex items-center gap-3">
-            <button
-              onClick={() => handleNav('#contacto')}
-              className="hidden sm:inline-flex items-center gap-2 px-4 py-2 text-sm font-medium rounded-lg bg-[#6366F1] hover:bg-[#4F52C9] text-white transition-all duration-200 shadow-lg shadow-indigo-500/25 hover:shadow-indigo-500/40"
-            >
-              Solicitar asesoramiento
-            </button>
-
-            {/* Hamburger */}
-            <button
-              onClick={() => setMenuOpen(!menuOpen)}
-              className="md:hidden p-2 rounded-lg text-[#CBD5E1] hover:text-white hover:bg-white/5 transition-all"
-              aria-label="Menú"
-            >
-              <div className="w-5 flex flex-col gap-1">
-                <span className={`block h-0.5 bg-current transition-all duration-300 origin-center ${menuOpen ? 'rotate-45 translate-y-1.5' : ''}`} />
-                <span className={`block h-0.5 bg-current transition-all duration-300 ${menuOpen ? 'opacity-0 scale-x-0' : ''}`} />
-                <span className={`block h-0.5 bg-current transition-all duration-300 origin-center ${menuOpen ? '-rotate-45 -translate-y-1.5' : ''}`} />
-              </div>
-            </button>
-          </div>
-        </div>
-      </div>
-
-      {/* Mobile menu */}
-      <div
-        className={`md:hidden transition-all duration-300 overflow-hidden ${menuOpen ? 'max-h-80 opacity-100' : 'max-h-0 opacity-0'
-          }`}
-      >
-        <div className="bg-[#0F172A]/98 backdrop-blur-md border-t border-[#1E293B] px-4 py-3 flex flex-col gap-1">
-          {navLinks.map((link) => (
-            <button
-              key={link.label}
-              onClick={() => handleNav(link.href)}
-              className="text-left px-4 py-3 text-sm text-[#CBD5E1] hover:text-white hover:bg-white/5 rounded-lg transition-all"
-            >
-              {link.label}
-            </button>
-          ))}
-          <button
-            onClick={() => handleNav('#contacto')}
-            className="mt-2 px-4 py-3 text-sm font-medium rounded-lg bg-[#6366F1] hover:bg-[#4F52C9] text-white transition-all text-center"
+        <div className="flex items-center gap-2">
+          <a
+            href={waLink(mensajeWhatsApp)}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 rounded-md bg-navy px-3.5 py-2 text-sm font-medium text-crema transition-colors hover:bg-navy-claro"
           >
-            Solicitar asesoramiento
+            <IconoWhatsApp className="h-4 w-4" />
+            <span className="lg:hidden">WhatsApp</span>
+            <span className="hidden lg:inline">Escribinos por WhatsApp</span>
+          </a>
+
+          <button
+            type="button"
+            onClick={() => setMenuAbierto(!menuAbierto)}
+            aria-expanded={menuAbierto}
+            aria-controls="menu-celular"
+            aria-label={menuAbierto ? 'Cerrar menú' : 'Abrir menú'}
+            className="-mr-2 p-2 text-navy md:hidden"
+          >
+            <span className="flex w-5 flex-col gap-[5px]">
+              <span className={`block h-px bg-current transition-transform duration-200 ${menuAbierto ? 'translate-y-[6px] rotate-45' : ''}`} />
+              <span className={`block h-px bg-current transition-opacity duration-200 ${menuAbierto ? 'opacity-0' : ''}`} />
+              <span className={`block h-px bg-current transition-transform duration-200 ${menuAbierto ? '-translate-y-[6px] -rotate-45' : ''}`} />
+            </span>
           </button>
         </div>
       </div>
+
+      {menuAbierto && (
+        <nav id="menu-celular" aria-label="Secciones" className="border-t border-crema-borde md:hidden">
+          <ul className="px-5 py-2">
+            {links.map((link) => (
+              <li key={link.href} className="border-b border-crema-borde last:border-b-0">
+                <a href={link.href} onClick={cerrarMenu} className="block py-3.5 text-base text-navy">
+                  {link.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      )}
     </header>
   )
 }
